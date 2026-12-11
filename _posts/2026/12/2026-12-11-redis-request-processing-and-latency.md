@@ -8,10 +8,10 @@ tags: [redis, valkey, redis-series, resp, pipelining, latency]
 comments: true
 published: true
 image:
-  path: /assets/img/system/redis/redis-logo.webp
-  width: 1200
-  height: 630
-  alt: Redis 로고
+  path: /assets/img/system/redis/redis-stack-logo.png
+  width: 547
+  height: 365
+  alt: 빨간 스택 아이콘과 회색 redis 글자로 된 Redis 로고
 ---
 
 [Redis 박살내기 1편](/posts/redis-introduction/)에서는 글을 열 때마다 조회 수를 1씩 올렸습니다. 같은 Redis에서 다른 작업을 함께 돌리면 이 짧은 요청도 기다려야 할까요? 조회 수 대신 곧바로 `PONG`을 돌려주는 `PING` 명령으로 확인해 봤습니다.

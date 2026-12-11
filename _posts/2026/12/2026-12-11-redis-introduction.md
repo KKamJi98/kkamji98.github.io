@@ -7,10 +7,10 @@ categories: [System, DB]
 tags: [redis, redis-series, cache, sorted-set]
 comments: true
 image:
-  path: /assets/img/system/redis/redis-logo.webp
-  width: 1200
-  height: 630
-  alt: Redis 로고
+  path: /assets/img/system/redis/redis-stack-logo.png
+  width: 547
+  height: 365
+  alt: 빨간 스택 아이콘과 회색 redis 글자로 된 Redis 로고
 ---
 
 Redis를 만든 Salvatore Sanfilippo는 웹사이트 운영자에게 방문 기록을 실시간으로 보여주는 서비스 LLOOGG를 운영했습니다. 그는 이 서비스를 개선하려고 데이터를 메모리에 보관하는 작은 데이터베이스를 만들었고, 이 작업을 발전시켜 2009년에 Redis를 공개했습니다.
