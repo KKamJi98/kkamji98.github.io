@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">Redis and Valkey request processing</title>
+  <desc id="cover-desc">Socket input, command execution, and socket output are separate stages.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="20" markerHeight="20" refX="18" refY="10" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 20 20">
+      <path d="M0 0 L20 10 L0 20 Z" fill="#52637a"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <rect x="135" y="160" width="142" height="10" rx="5" fill="#9e222b"/>
+    <text x="135" y="235" fill="#7e2631" font-size="39" font-weight="700" letter-spacing="3">REDIS / VALKEY 01</text>
+    <text x="131" y="382" fill="#152337" font-size="109" font-weight="700">Request processing</text>
+    <text x="135" y="458" fill="#506077" font-size="42">I/O, command execution and latency</text>
+    <path d="M605 736 H725" stroke="#52637a" stroke-width="7" marker-end="url(#arrow)"/>
+    <path d="M1195 736 H1315" stroke="#52637a" stroke-width="7" marker-end="url(#arrow)"/>
+    <rect x="135" y="623" width="470" height="226" rx="28" fill="#eef4fa" stroke="#b6c4d4" stroke-width="3"/>
+    <rect x="725" y="623" width="470" height="226" rx="28" fill="#fdf0f0" stroke="#d5a0a4" stroke-width="3"/>
+    <rect x="1315" y="623" width="470" height="226" rx="28" fill="#eef4fa" stroke="#b6c4d4" stroke-width="3"/>
+    <g text-anchor="middle" font-size="44" font-weight="700" fill="#152337">
+      <text x="370" y="725">Socket input</text>
+      <text x="960" y="725">Execute</text>
+      <text x="1550" y="725">Socket output</text>
+    </g>
+    <g text-anchor="middle" font-size="30" fill="#506077">
+      <text x="370" y="781">Read and parse</text>
+      <text x="960" y="781">Main thread</text>
+      <text x="1550" y="781">Write the reply</text>
+    </g>
+    <path d="M135 929 H1785" stroke="#d1dae6" stroke-width="3"/>
+  </g>
+</svg>
