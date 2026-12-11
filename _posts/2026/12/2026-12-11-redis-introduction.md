@@ -7,8 +7,10 @@ categories: [System, DB]
 tags: [redis, redis-series, cache, sorted-set]
 comments: true
 image:
-  path: /assets/img/system/redis/redis-introduction.webp
-  alt: Redis 입문 - 조회 수와 인기 글 순위
+  path: /assets/img/system/redis/redis-logo.webp
+  width: 1200
+  height: 630
+  alt: Redis 로고
 ---
 
 Redis를 만든 Salvatore Sanfilippo는 웹사이트 운영자에게 방문 기록을 실시간으로 보여주는 서비스 LLOOGG를 운영했습니다. 그는 이 서비스를 개선하려고 데이터를 메모리에 보관하는 작은 데이터베이스를 만들었고, 이 작업을 발전시켜 2009년에 Redis를 공개했습니다.
@@ -60,7 +62,11 @@ ZINCRBY popular 1 post:42
 
 60초는 예제에서 정한 값입니다. 글쓴이가 제목을 고쳤는데 첫 화면에 옛 제목이 잠시 남아도 되는지에 따라 선택이 달라집니다. 바로 반영해야 한다면 원본 수정 뒤 캐시 키도 지우거나 갱신하는 경로가 필요합니다. 반대로 조회 기록을 따로 남기지 않고 Redis에만 횟수를 쌓았다면, 그 카운터는 제목 캐시처럼 지워도 복구되는 데이터가 아닙니다. 같은 Redis 안에서도 무엇을 원본으로 둘지에 따라 장애 뒤 복구 방법이 달라집니다.
 
-인기 글 기능에 Redis를 도입할지는 기존 데이터베이스에서 순위를 구하는 비용과 갱신 주기를 보고 정할 수 있습니다. 하루 한 번 집계한 순위로 충분하다면 그 결과를 그대로 읽어도 됩니다. 조회 한 번이 곧바로 순위에 반영돼야 한다면, 글을 읽는 시점에 점수를 바꾸는 정렬 집합이 잘 맞습니다. 이렇게 사용 중인 Redis에서 간단한 조회까지 늦어지는 상황은 [Redis 요청 처리와 지연 시간](/posts/redis-request-processing-and-latency/)에서 실제 측정값과 함께 다룹니다.
+인기 글 기능에 Redis를 도입할지는 기존 데이터베이스에서 순위를 구하는 비용과 갱신 주기를 보고 정할 수 있습니다. 하루 한 번 집계한 순위로 충분하다면 그 결과를 그대로 읽어도 됩니다. 조회 한 번이 곧바로 순위에 반영돼야 한다면, 글을 읽는 시점에 점수를 바꾸는 정렬 집합이 잘 맞습니다.
+
+**[1편 심화 - 요청 처리와 지연 시간](/posts/redis-request-processing-and-latency/)**
+
+조회 수를 올리는 짧은 명령도 다른 요청을 기다릴까요? 두 연결에서 Lua 스크립트와 `PING`을 보내 응답 시간을 측정했습니다.
 
 ---
 

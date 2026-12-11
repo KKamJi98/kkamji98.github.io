@@ -1,5 +1,5 @@
 ---
-title: "Redis 박살내기 심화 - 요청 처리와 지연 시간"
+title: "Redis 박살내기 1편 심화 - 요청 처리와 지연 시간"
 description: "Redis와 Valkey의 요청 처리 경로를 비교합니다. 파이프라인으로 처리량을 높이는 방법과 I/O 스레드를 늘려도 긴 명령이 다른 연결을 지연시키는 이유를 실험으로 설명합니다."
 date: 2026-12-11 08:00:00 +0900
 author: kkamji
@@ -8,13 +8,13 @@ tags: [redis, valkey, redis-series, resp, pipelining, latency]
 comments: true
 published: true
 image:
-  path: /assets/img/system/redis/redis-request-path-cover.webp
-  width: 1920
-  height: 1080
-  alt: Redis와 Valkey의 소켓 입력, 명령 실행 및 응답 전송
+  path: /assets/img/system/redis/redis-logo.webp
+  width: 1200
+  height: 630
+  alt: Redis 로고
 ---
 
-[Redis 입문편](/posts/redis-introduction/)에서는 글을 열 때마다 조회 수를 1씩 올렸습니다. 같은 Redis에서 다른 작업을 함께 돌리면 이 짧은 요청도 기다려야 할까요? 조회 수 대신 곧바로 `PONG`을 돌려주는 `PING` 명령으로 확인해 봤습니다.
+[Redis 박살내기 1편](/posts/redis-introduction/)에서는 글을 열 때마다 조회 수를 1씩 올렸습니다. 같은 Redis에서 다른 작업을 함께 돌리면 이 짧은 요청도 기다려야 할까요? 조회 수 대신 곧바로 `PONG`을 돌려주는 `PING` 명령으로 확인해 봤습니다.
 
 한 연결에서 Lua 스크립트를 실행하고 약 3 ms 뒤 다른 연결에서 `PING`을 보냈습니다. Redis 8.12.2와 Valkey 9.2.2 모두 평소 1 ms도 걸리지 않던 응답이 이때는 30 ms를 넘었습니다(중앙값). 이 중 얼마를 `PING` 자체가 썼는지 알려면, 클라이언트가 응답을 기다린 시간과 서버가 명령을 실행한 시간을 따로 봐야 합니다.
 
