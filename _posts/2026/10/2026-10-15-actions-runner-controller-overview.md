@@ -13,7 +13,7 @@ image:
 
 GitHub Actions의 테스트와 빌드를 HomeLab에서 실행하려면 어디까지 직접 운영해야 할까요? Workflow 파일을 HomeLab으로 옮기는 것은 아닙니다. GitHub는 계속 작업을 접수하고 결과를 보여 주며, 실제 명령을 실행할 runner만 직접 운영하는 환경에 둡니다. Kubernetes에서 이 runner를 필요할 때 만들고 정리하는 도구가 **Actions Runner Controller(ARC)**입니다.
 
-저는 HomeLab Kubernetes에서 GitHub Self-hosted Runner를 쓰려고 ARC를 설치했고, 개인 저장소 두 곳의 CI를 옮겼습니다. 지금은 두 저장소의 PR과 main CI가 모두 이 runner에서 실행됩니다. 설치 전에 작업이 어디서 실행되는지, 어떤 비용과 권한을 직접 책임져야 하는지부터 정리했고, 아래 내용이 그 기준입니다. 설정 예시는 개념 설명용이며, 실제로 적용한 구성과 측정값은 [GitHub Actions Self-hosted Runner 환경 구축하기]({% post_url 2026-10-18-github-actions-self-hosted-runner-on-kubernetes %})에 따로 기록했습니다.
+저는 HomeLab Kubernetes에서 GitHub Self-hosted Runner를 쓰려고 ARC를 설치했고, 개인 저장소 두 곳의 CI를 옮겼습니다. 지금은 두 저장소의 PR과 main CI가 모두 이 runner에서 실행됩니다. 설치 전에 작업이 어디서 실행되는지, 어떤 비용과 권한을 직접 책임져야 하는지부터 정리했고, 아래 내용이 그 기준입니다. 설정 예시는 개념 설명용이며, 실제로 적용한 구성과 측정값은 [GitHub Actions Self-hosted Runner 환경 구축하기]({% post_url 2026/10/2026-10-18-github-actions-self-hosted-runner-on-kubernetes %})에 따로 기록했습니다.
 
 > **TL;DR**  
 > - GitHub는 workflow의 작업 대기열과 결과를 관리하고, HomeLab Kubernetes의 runner가 테스트와 빌드를 실행한다. ARC는 runner의 수량과 수명주기를 관리한다.  
@@ -27,7 +27,7 @@ GitHub Actions의 테스트와 빌드를 HomeLab에서 실행하려면 어디까
 
 ## 1. Runner는 job을 실행하는 환경입니다
 
-GitHub Actions에서 Workflow는 자동화 절차를 정의한 YAML 파일입니다. Workflow 안의 Job은 하나의 runner에 배정되고, Job 안의 Step은 순서대로 실행됩니다. Workflow, Job, Step의 관계가 낯설다면 [GitHub Actions 소개 및 구성 요소]({% post_url 2025-04-27-github_actions_basic %})를 먼저 참고하면 좋습니다.
+GitHub Actions에서 Workflow는 자동화 절차를 정의한 YAML 파일입니다. Workflow 안의 Job은 하나의 runner에 배정되고, Job 안의 Step은 순서대로 실행됩니다. Workflow, Job, Step의 관계가 낯설다면 [GitHub Actions 소개 및 구성 요소]({% post_url 2025/04/2025-04-27-github_actions_basic %})를 먼저 참고하면 좋습니다.
 
 GitHub-hosted runner는 GitHub가 준비하고 관리하는 실행 환경입니다. Self-hosted runner는 사용자가 준비한 머신에서 runner 애플리케이션을 실행하는 방식입니다. 물리 PC, VM, Kubernetes의 Pod도 실행 환경이 될 수 있지만 운영 책임과 격리 수준은 서로 다릅니다.
 
@@ -136,7 +136,7 @@ Kubernetes mode는 runner container hooks를 이용하는 방식입니다. Workf
 
 **Docker 호환성을 위해 privileged를 허용하는 결정은 별도의 보안 판단입니다.** 개인 클러스터라는 이유로 기존 서비스와 같은 노드에서 바로 허용하지 않고, 실행할 코드의 신뢰 수준과 노드 분리 가능성, 호스트 접근 경로를 먼저 검토해야 합니다.
 
-저는 privileged 대신 Pod user namespace, 세 개로 좁힌 capability, 전용 seccomp profile, device plugin으로 할당한 TUN 장치를 조합해 rootless DinD를 실행했습니다. 공식 구성보다 준비할 것이 많고, 각 단계에서 막힌 지점은 [구축 기록]({% post_url 2026-10-18-github-actions-self-hosted-runner-on-kubernetes %})에 남겼습니다.
+저는 privileged 대신 Pod user namespace, 세 개로 좁힌 capability, 전용 seccomp profile, device plugin으로 할당한 TUN 장치를 조합해 rootless DinD를 실행했습니다. 공식 구성보다 준비할 것이 많고, 각 단계에서 막힌 지점은 [구축 기록]({% post_url 2026/10/2026-10-18-github-actions-self-hosted-runner-on-kubernetes %})에 남겼습니다.
 
 ---
 

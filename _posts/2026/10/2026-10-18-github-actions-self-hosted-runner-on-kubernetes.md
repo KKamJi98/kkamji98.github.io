@@ -11,7 +11,7 @@ image:
   path: /assets/img/github/github.webp
 ---
 
-개인 저장소 두 곳의 GitHub Actions job이 시작되지 않았습니다. Hosted runner는 계정 결제 한도에 걸려 있었고, workflow는 대기열에서 움직이지 않았습니다. 저는 HomeLab Kubernetes에 Actions Runner Controller(ARC)를 설치해 GitHub Self-hosted Runner를 만들고 두 저장소의 CI를 옮겼습니다. ARC의 구성 요소와 수명주기, 실행 방식과 신뢰 경계는 [GitHub Actions Runner Controller - 개념과 아키텍처]({% post_url 2026-10-15-actions-runner-controller-overview %})에 정리했습니다.
+개인 저장소 두 곳의 GitHub Actions job이 시작되지 않았습니다. Hosted runner는 계정 결제 한도에 걸려 있었고, workflow는 대기열에서 움직이지 않았습니다. 저는 HomeLab Kubernetes에 Actions Runner Controller(ARC)를 설치해 GitHub Self-hosted Runner를 만들고 두 저장소의 CI를 옮겼습니다. ARC의 구성 요소와 수명주기, 실행 방식과 신뢰 경계는 [GitHub Actions Runner Controller - 개념과 아키텍처]({% post_url 2026/10/2026-10-15-actions-runner-controller-overview %})에 정리했습니다.
 
 옮긴 뒤 첫 측정에서 Rust 저장소의 gate workflow는 약 2시간이 걸렸습니다. hosted runner에서 마지막으로 성공한 gate run은 job 5개를 병렬로 실행해 23분이 걸렸습니다. 그 뒤 job과 오라클 테스트가 늘어서 두 값을 그대로 비교할 수는 없습니다.
 
@@ -274,7 +274,7 @@ run 단위 결과는 세 값으로 나눠 봐야 합니다. runner 점유는 ful
 
 ### 8.4. 클러스터 내부 registry
 
-CI 이미지를 미리 GHCR에 올려 두는 방법은 처음에 이득이 없었습니다. 이미지가 1.65GB이고 회선 다운로드가 약 8MB/s라 pull에 60~90초가 걸려, 로컬 빌드 92초와 차이가 거의 없었습니다. 병목이 WAN이라 registry를 클러스터 안에 두기로 했고, push와 Docker Hub pull-through mirror를 한 인스턴스에서 지원하는 zot을 골랐습니다. registry 설정, 신뢰 경계와 실패 방식별 측정은 [zot으로 HomeLab CI registry 구성하기]({% post_url 2026-10-20-zot-registry-for-homelab-ci %})에 정리했고, 여기에는 runner 쪽 변경과 CI에 준 효과만 남깁니다.
+CI 이미지를 미리 GHCR에 올려 두는 방법은 처음에 이득이 없었습니다. 이미지가 1.65GB이고 회선 다운로드가 약 8MB/s라 pull에 60~90초가 걸려, 로컬 빌드 92초와 차이가 거의 없었습니다. 병목이 WAN이라 registry를 클러스터 안에 두기로 했고, push와 Docker Hub pull-through mirror를 한 인스턴스에서 지원하는 zot을 골랐습니다. registry 설정, 신뢰 경계와 실패 방식별 측정은 [zot으로 HomeLab CI registry 구성하기]({% post_url 2026/10/2026-10-20-zot-registry-for-homelab-ci %})에 정리했고, 여기에는 runner 쪽 변경과 CI에 준 효과만 남깁니다.
 
 - `ci-full`의 job Pod만 registry Pod의 5000 포트로 나갈 수 있다. 2절의 사설 대역 차단에서 하나뿐인 예외다.
 - runner의 rootless Docker daemon은 `--registry-mirror`로 zot을 먼저 쓰고, zot에 닿지 못하면 Docker Hub에서 직접 받는다.

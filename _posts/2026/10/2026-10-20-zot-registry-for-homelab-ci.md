@@ -13,7 +13,7 @@ image:
 
 HomeLab Kubernetes의 GitHub Self-hosted Runner에서 웹 저장소의 테스트 job은 매번 Rust base image 338MB를 Docker Hub에서 받았습니다. 한 번 받는 데 38.8초와 50.0초가 걸렸습니다. Rust 저장소는 job마다 1.65GB짜리 CI 이미지를 직접 빌드했고, 그 이미지를 GHCR에 미리 올려 두어도 회선 다운로드가 약 8MB/s라 pull 시간이 빌드 시간과 비슷했습니다. 병목은 runner가 아니라 WAN이었습니다.
 
-그래서 클러스터 안에 registry 하나를 두고 두 가지 용도로 쓰기로 했습니다. 하나는 Docker Hub pull-through mirror이고, 다른 하나는 CI 이미지 저장소입니다. 저는 zot을 골랐습니다. runner 구성 전체는 [GitHub Actions Self-hosted Runner 환경 구축하기]({% post_url 2026-10-18-github-actions-self-hosted-runner-on-kubernetes %})에 있습니다.
+그래서 클러스터 안에 registry 하나를 두고 두 가지 용도로 쓰기로 했습니다. 하나는 Docker Hub pull-through mirror이고, 다른 하나는 CI 이미지 저장소입니다. 저는 zot을 골랐습니다. runner 구성 전체는 [GitHub Actions Self-hosted Runner 환경 구축하기]({% post_url 2026/10/2026-10-18-github-actions-self-hosted-runner-on-kubernetes %})에 있습니다.
 
 > **TL;DR**  
 > - zot v2.1.22 하나로 Docker Hub mirror와 CI 이미지 저장소를 함께 운영한다. 배포 직후 메모리는 46Mi였다.  
